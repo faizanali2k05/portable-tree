@@ -1,0 +1,35 @@
+[package]
+name = "portable-tree"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["faizanali2k05"]
+description = "Validate file trees, manifests, and archive paths for cross-platform portability"
+repository = "https://github.com/faizanali2k05/portable-tree"
+homepage = "https://github.com/faizanali2k05/portable-tree"
+documentation = "https://docs.rs/portable-tree"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["filesystem", "portability", "unicode", "archive", "validation"]
+categories = ["filesystem", "command-line-utilities"]
+include = ["/src/", "/tests/", "/benches/", "/examples/", "/README.md", "/CHANGELOG.md", "/LICENSE-*"]
+
+[features]
+default = ["cli"]
+cli = ["serde", "dep:serde_json"]
+serde = ["dep:serde"]
+
+[dependencies]
+caseless = "0.2.2"
+unicode-normalization = "0.1.24"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+
+[[bin]]
+name = "portable-tree"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[bench]]
+name = "manifest"
+harness = false
